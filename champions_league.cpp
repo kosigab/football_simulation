@@ -2,7 +2,7 @@
 #include <vector>
 #include <string>
 #include <random>
-#include <unordered_map>
+#include <math.h>
 using namespace std;
 
 class Team
@@ -13,6 +13,8 @@ class Team
     int attack;
     int defense;
     double strength;
+    double form;
+    int round;
 
     Team(string _fullname = "undefined", string _shortname = "undefined", int _attack = 50, int _defense = 50)
     {
@@ -20,9 +22,45 @@ class Team
         shortname = _shortname;
         attack = _attack;
         defense = _defense;
-        strength = (_attack + _defense) / 20;
+        strength = (_attack + _defense) / 20.0;// Calculate strength as the average of attack and defense divided by 20
+        form = 0.5;// Initialize form as a random value between 0 and 1
+        round = 0;// Initialize round as 0
     }
 };
+void simulateMatch(Team &team1, Team &team2)
+{
+    double team1Strength = team1.strength;
+    double team2Strength = team2.strength;
+
+    double home_strengthFactor = team1Strength / 70;
+    double away_strengthFactor = team2Strength / 75;
+
+    vector<double> homeScoreProbabilities = {20.3, 30, 29, 15, 5, 0.5, 0.1, 0.1};
+    vector<double> awayScoreProbabilities = {60, 23, 10, 5, 1, 0.5, 0.1, 0.1};
+
+    for (int i = 0; i < homeScoreProbabilities.size(); i++)
+    {
+        homeScoreProbabilities[i] = homeScoreProbabilities[i] * pow(home_strengthFactor, i);
+    }
+
+    for (int i = 0; i < awayScoreProbabilities.size(); i++)
+    {
+        awayScoreProbabilities[i] = awayScoreProbabilities[i] * pow(away_strengthFactor, i);
+    }
+
+    random_device rd1;// Obtain a random number from hardware
+    mt19937 gen(rd1());// Seed the generator
+    random_device rd2;// Obtain a random number from hardware
+    mt19937 gen2(rd2());// Seed the generator
+
+     discrete_distribution<> homeScore( homeScoreProbabilities.begin(), homeScoreProbabilities.end());
+
+     discrete_distribution<> awayScore( awayScoreProbabilities.begin(), awayScoreProbabilities.end());
+     
+     cout << team1.fullname << " vs " << team2.fullname << endl;
+     cout << "Score: " << homeScore(gen) << " - " << awayScore(gen2) << endl;
+   
+}
 
 vector<Team> teams;
 vector<Team> englishTeams;
@@ -120,7 +158,46 @@ otherTeams.push_back(slaviaprague);
 otherTeams.push_back(slovan);
 otherTeams.push_back(aekathens);
 
-    cout << "Enter the number of teams: \n";
+
+for (int i = englishTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(englishTeams[i]);
+}
+for (int i = spanishTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(spanishTeams[i]);
+}
+for (int i = germanTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(germanTeams[i]);
+}
+for (int i = italianTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(italianTeams[i]);
+}
+for (int i = frenchTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(frenchTeams[i]);
+}
+for (int i = portugueseTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(portugueseTeams[i]);
+}
+for (int i = dutchTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(dutchTeams[i]);
+}
+for (int i = turkishTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(turkishTeams[i]);
+}
+for (int i = otherTeams.size() - 1; i >= 0; i--)
+{
+    teams.push_back(otherTeams[i]);
+}
+
+
+    simulateMatch(arsenal, como);
     
 }
 
