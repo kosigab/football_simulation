@@ -27,16 +27,17 @@ class Team
         round = 0;// Initialize round as 0
     }
 };
+
 void simulateMatch(Team &team1, Team &team2)
 {
-    double team1Strength = team1.strength;
-    double team2Strength = team2.strength;
+    double team1Strength = team1.attack;
+    double team2Strength = team2.attack;
 
     double home_strengthFactor = team1Strength / 70;
-    double away_strengthFactor = team2Strength / 75;
+    double away_strengthFactor = team2Strength / 70;
 
-    vector<double> homeScoreProbabilities = {20.3, 30, 29, 15, 5, 0.5, 0.1, 0.1};
-    vector<double> awayScoreProbabilities = {60, 23, 10, 5, 1, 0.5, 0.1, 0.1};
+    vector<double> homeScoreProbabilities = {20, 30, 20, 10, 5, 0.5, 0.1, 0.1};
+    vector<double> awayScoreProbabilities = {60, 20, 10, 5, 1, 0.5, 0.1, 0.1};
 
     for (int i = 0; i < homeScoreProbabilities.size(); i++)
     {
@@ -59,6 +60,20 @@ void simulateMatch(Team &team1, Team &team2)
      
      cout << team1.fullname << " vs " << team2.fullname << endl;
      cout << "Score: " << homeScore(gen) << " - " << awayScore(gen2) << endl;
+
+     cout << "home goal odds: ";
+     for (int i = 0; i < homeScoreProbabilities.size(); i++)
+     {
+         cout << homeScoreProbabilities[i] << " ";
+     }
+        cout << endl;
+        cout << "away goal odds: ";
+     for (int i = 0; i < awayScoreProbabilities.size(); i++)
+     {
+         cout << awayScoreProbabilities[i] << " ";
+     }
+        cout << endl;
+        
    
 }
 
@@ -121,7 +136,7 @@ italianTeams.push_back(napoli);
 italianTeams.push_back(como);
 
 // France
-Team psg("Paris Saint-Germain", "PSG", 93, 85);
+Team psg("Paris Saint-Germain", "PSG", 100, 85);
 Team lille("Lille", "LIL", 77, 79);
 frenchTeams.push_back(psg);
 frenchTeams.push_back(lille);
@@ -145,7 +160,7 @@ turkishTeams.push_back(fenerbahce);
 turkishTeams.push_back(galatasaray);
 
 // Other leagues
-Team clubbrugge("Club Brugge", "BRU", 77, 76);
+Team clubbrugge("Club Brugge", "BRU", 40, 40);
 Team bodoglimt("Bodo/Glimt", "BOD", 78, 70);
 Team shakhtar("Shakhtar Donetsk", "SHA", 75, 71);
 Team slaviaprague("Slavia Prague", "SLA", 74, 76);
@@ -196,8 +211,7 @@ for (int i = otherTeams.size() - 1; i >= 0; i--)
     teams.push_back(otherTeams[i]);
 }
 
-
-    simulateMatch(arsenal, como);
+    simulateMatch(psg, clubbrugge);
     
 }
 
