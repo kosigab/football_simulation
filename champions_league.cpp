@@ -136,7 +136,7 @@ italianTeams.push_back(napoli);
 italianTeams.push_back(como);
 
 // France
-Team psg("Paris Saint-Germain", "PSG", 100, 85);
+Team psg("Paris Saint-Germain", "PSG", 190, 85);
 Team lille("Lille", "LIL", 77, 79);
 frenchTeams.push_back(psg);
 frenchTeams.push_back(lille);
@@ -211,7 +211,7 @@ for (int i = otherTeams.size() - 1; i >= 0; i--)
     teams.push_back(otherTeams[i]);
 }
 
-    simulateMatch(psg, clubbrugge);
+    simulateMatch(clubbrugge, psg);
     
 }
 
